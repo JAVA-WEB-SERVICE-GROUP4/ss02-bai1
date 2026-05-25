@@ -1,0 +1,24 @@
+phần 1
+Nguyên nhân gốc rễ khiến client không thể phân tích dữ liệu từ Web Service là do bạn đang trả về products.toString().
+
+toString() của ArrayList chỉ tạo ra một chuỗi mô tả danh sách object trong Java, ví dụ: [Product@1a2b3c, Product@4d5e6f]. Đây không phải JSON hợp lệ.
+
+Các ứng dụng client (frontend/mobile) mong đợi dữ liệu ở dạng JSON để dễ dàng parse thành đối tượng. Nhưng thay vì JSON, họ nhận được một chuỗi text không có cấu trúc.
+
+Vì vậy, client không thể deserialize dữ liệu thành danh sách Product như mong muốn.
+
+phần 2 json trả về trong Get postman là
+200 ok
+
+[
+  {
+    "id": "HP001",
+    "name": "Áo thun 'Code is Life'",
+    "price": 199000.0
+  },
+  {
+    "id": "HP002",
+    "name": "Móc khóa 'Bug Free'",
+    "price": 99900.0
+  }
+]
